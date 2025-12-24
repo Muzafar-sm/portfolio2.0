@@ -442,6 +442,11 @@ export const PROJECTS: IProject[] = [
 
 export const MY_EXPERIENCE = [
     {
+        title: 'Associate - AI data Operations',
+        company: 'Nvidia',
+        duration: 'Dec 2025 - Present',
+    },
+    {
         title: 'Software Engineer (Intern)',
         company: 'Springworks',
         duration: 'Jul 2023 - Apr 2024',
