@@ -421,7 +421,7 @@ export const PROJECTS: IProject[] = [
         slug: 'loop',
         category: 'Independent Software & AI Agency',
         year: 2026,
-        status: 'Ongoing',
+        status: 'ongoing',
         liveUrl: 'https://loop-kappa-puce.vercel.app/',
         thumbnail: '/projects/thumbnail/loop.png',
         longThumbnail: '/projects/images/loop-1.png',
