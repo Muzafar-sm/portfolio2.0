@@ -14,6 +14,11 @@ const Skills = () => {
 
     useGSAP(
         () => {
+            const prefersReducedMotion = window.matchMedia(
+                '(prefers-reduced-motion: reduce)',
+            ).matches;
+            if (prefersReducedMotion) return;
+
             const slideUpEl =
                 containerRef.current?.querySelectorAll('.slide-up');
 
@@ -40,6 +45,11 @@ const Skills = () => {
 
     useGSAP(
         () => {
+            const prefersReducedMotion = window.matchMedia(
+                '(prefers-reduced-motion: reduce)',
+            ).matches;
+            if (prefersReducedMotion) return;
+
             const tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: containerRef.current,
@@ -58,74 +68,50 @@ const Skills = () => {
     );
 
     return (
-        <section id="my-stack" ref={containerRef}>
+        <section id="my-stack" ref={containerRef} aria-labelledby="stack-heading">
             <div className="container">
-                <SectionTitle title="My Stack" />
+                <SectionTitle title="Tech Stack" />
+                <h2 id="stack-heading" className="sr-only">
+                    Technology stack
+                </h2>
+                <p className="slide-up -mt-4 mb-16 max-w-[560px] text-muted-foreground">
+                    Tools I use across product engineering. Familiarity varies
+                    by project — this is a working toolkit, not a proficiency
+                    scorecard.
+                </p>
 
-                <div className="space-y-20">
+                <div className="space-y-16 md:space-y-20">
                     {Object.entries(MY_STACK).map(([key, value]) => (
                         <div className="grid sm:grid-cols-12" key={key}>
-                            <div className="sm:col-span-5">
-                                <p className="slide-up text-5xl font-anton leading-none text-muted-foreground uppercase">
+                            <div className="sm:col-span-4 mb-6 sm:mb-0">
+                                <p className="slide-up text-3xl md:text-4xl font-anton leading-none text-muted-foreground uppercase">
                                     {key}
                                 </p>
                             </div>
 
-                            <div className="sm:col-span-7 flex gap-x-11 gap-y-9 flex-wrap">
+                            <div className="sm:col-span-8 flex gap-x-8 gap-y-7 flex-wrap">
                                 {value.map((item) => (
                                     <div
-                                        className="slide-up flex gap-3.5 items-center leading-none"
+                                        className="slide-up flex gap-3 items-center leading-none"
                                         key={item.name}
                                     >
-                                        <div>
+                                        {item.icon ? (
                                             <Image
                                                 src={item.icon}
-                                                alt={item.name}
-                                                width="40"
-                                                height="40"
-                                                className="max-h-10"
+                                                alt=""
+                                                width={36}
+                                                height={36}
+                                                className="max-h-9 w-auto"
                                             />
-                                        </div>
-                                        <span className="text-2xl capitalize">
-                                            {item.name}
-                                        </span>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-
-    return (
-        <section id="my-stack" ref={containerRef}>
-            <div className="container">
-                <SectionTitle title="My Stack" />
-
-                <div className="space-y-20">
-                    {Object.entries(MY_STACK).map(([key, value]) => (
-                        <div className="grid sm:grid-cols-12" key={key}>
-                            <div className="sm:col-span-5">
-                                <p className="slide-up text-5xl font-anton leading-none text-muted-foreground uppercase">
-                                    {key}
-                                </p>
-                            </div>
-                            <div className="sm:col-span-7 flex gap-x-11 gap-y-9 flex-wrap">
-                                {value.map((item) => (
-                                    <div
-                                        className="slide-up flex gap-3.5 items-center leading-none"
-                                        key={item.name}
-                                    >
-                                        <Image
-                                            src={item.icon}
-                                            alt={item.name}
-                                            width="40"
-                                            height="40"
-                                            className="h-10"
-                                        />
-                                        <span className="text-2xl capitalize">
+                                        ) : (
+                                            <span
+                                                className="size-9 border border-border flex items-center justify-center text-[10px] uppercase tracking-wide text-muted-foreground"
+                                                aria-hidden
+                                            >
+                                                {item.name.slice(0, 2)}
+                                            </span>
+                                        )}
+                                        <span className="text-xl md:text-2xl">
                                             {item.name}
                                         </span>
                                     </div>

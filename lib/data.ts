@@ -1,348 +1,503 @@
-import { IProject } from '@/types';
+import {
+    IExperience,
+    IOpenSourceContribution,
+    IPhilosophyItem,
+    IProject,
+    IStackItem,
+} from '@/types';
 
 export const GENERAL_INFO = {
+    name: 'Mohammad Muzafar',
+    shortName: 'Muzafar',
+    title: 'Full-Stack & AI Product Engineer | Tech Lead',
     email: 'mohammadmuzafar342@gmail.com',
-
-    emailSubject: "Let's collaborate on a project",
-    emailBody: 'Hi Muzafar, I am reaching out to you because...',
-
+    emailSubject: "Let's talk about a product or engineering challenge",
+    emailBody: 'Hi Muzafar, I am reaching out because...',
+    resumeUrl: 'https://drive.google.com/file/d/12cb0HhSn7VFTagsSZV7zQq3-gAlvG_gt/view?usp=sharing',
+    github: 'https://github.com/Muzafar-sm',
+    linkedin: 'https://www.linkedin.com/in/mohammad-muzafar-707a61205/',
     oldPortfolio: 'https://muzafar-portfolio-eight.vercel.app/',
-    upworkProfile: 'https://www.linkedin.com/in/mohammad-muzafar-707a61205/',
     otherProfile: 'https://muzafarsm.netlify.app/',
 };
 
 export const SOCIAL_LINKS = [
-    { name: 'github', url: 'https://github.com/Muzafar-sm' },
-    { name: 'linkedin', url: 'https://www.linkedin.com/in/mohammad-muzafar-707a61205/' },
-    { name: 'instagram', url: 'https://www.instagram.com/yeah_its_muzu/' },
-    { name: 'Old Version', url: GENERAL_INFO.oldPortfolio },
-    {name: 'Other', url: GENERAL_INFO.otherProfile},
+    { name: 'GitHub', url: GENERAL_INFO.github },
+    { name: 'LinkedIn', url: GENERAL_INFO.linkedin },
+    { name: 'Instagram', url: 'https://www.instagram.com/yeah_its_muzu/' },
 ];
 
-export const MY_STACK = {
-    frontend: [
-        {
-            name: 'Javascript',
-            icon: '/logo/js.png',
-        },
-        {
-            name: 'Typescript',
-            icon: '/logo/ts.png',
-        },
-        {
-            name: 'React',
-            icon: '/logo/react.png',
-        },
-        {
-            name: 'Next.js',
-            icon: '/logo/next.png',
-        },
-        {
-            name: 'Redux',
-            icon: '/logo/redux.png',
-        },
-        {
-            name: 'Tailwind CSS',
-            icon: '/logo/tailwind.png',
-        },
-        {
-            name: 'Frammer Motion',
-            icon: '/logo/framer-motion.png',
-        },
-        {
-            name: 'SASS',
-            icon: '/logo/sass.png',
-        },
-        {
-            name: 'Bootstrap',
-            icon: '/logo/bootstrap.svg',
-        },
-        {
-            name: 'Three.js',
-            icon: '/logo/Three.js.png',
-        },
-        
-        {
-            name: 'Java',
-            icon: '/logo/java.png',
-        }
-    ],
-    backend: [
-        {
-            name: 'Node.js',
-            icon: '/logo/node.png',
-        },
-        {
-            name: 'Express.js',
-            icon: '/logo/express.png',
-        },
-        {
-            name: 'Fast Api',
-            icon: '/logo/FastAPI.png',
-        },
-    ],
-    database: [
-        {
-            name: 'MySQL',
-            icon: '/logo/mysql.svg',
-        },
-        {
-            name: 'PostgreSQL',
-            icon: '/logo/postgreSQL.png',
-        },
-        {
-            name: 'MongoDB',
-            icon: '/logo/mongodb.svg',
-        },
-    ],
-    tools: [
-        {
-            name: 'Git',
-            icon: '/logo/git.png',
-        },
-        {
-            name: 'Docker',
-            icon: '/logo/docker.svg',
-        },
-        {
-            name: 'AWS',
-            icon: '/logo/aws.png',
-        },
-        {
-            name: 'Postman',
-            icon: '/logo/Postman.png',
-        }
-    ],
-   "AI / ML":[
-    {
-        name: 'TensorFlow',
-        icon: '/logo/tensor.png',
-    },
-    {
-        name: 'Hugging Face',
-        icon: '/logo/huggingface.png',
-    },
-    {
-        name: 'Pytorch',
-        icon: '/logo/PyTorch.png',
-    }
+export const NAV_LINKS = [
+    { name: 'Home', url: '/' },
+    { name: 'About', url: '/#about-me' },
+    { name: 'Experience', url: '/#my-experience' },
+    { name: 'Projects', url: '/#selected-projects' },
+    { name: 'Open Source', url: '/#open-source' },
+    { name: 'Contact', url: '/#contact' },
+];
+
+export const HERO = {
+    headline: 'I build products, not just interfaces.',
+    description:
+        "I'm a Full-Stack & AI Product Engineer working across frontend, backend, and AI integrations. I enjoy taking ideas from early concepts to working software, solving engineering challenges and building products that serve real users.",
+    labels: [
+        'Full-Stack Engineering',
+        'AI Product Development',
+        'Technical Leadership',
     ],
 };
 
-export const PROJECTS: IProject[] = [
-    {
-  title: 'Safeguard AI – Drone Surveillance',
-  slug: 'safeguard-ai-drone-surveillance',
-  liveUrl: 'https://drone-surveillance.vercel.app/',
-  year: 2025,
-  description: `
-    Developed SkyGuard, a browser-based real-time drone surveillance dashboard using Hugging Face computer vision models (object detection, image classification, video classification) and 3D visualization (text-to-3D, image-to-3D).<br/><br/>
+export const ABOUT = {
+    intro:
+        "I'm Muzafar — a Full-Stack & AI Product Engineer and Tech Lead. I work end-to-end: understanding the problem, designing the system, building the interface and APIs, integrating AI where it creates real value, and shipping software people can use.",
+    areas: [
+        {
+            title: 'Product Engineering',
+            description:
+                'Building complete software applications across frontend experiences, backend APIs, databases, authentication, integrations, and product workflows — from requirements to working implementations.',
+        },
+        {
+            title: 'AI Engineering',
+            description:
+                'Integrating AI models, LLMs, document processing, inference APIs, and intelligent workflows into real software products. Focused on practical application, not research theater.',
+        },
+        {
+            title: 'Technical Leadership',
+            description:
+                'Leading frontend engineering, coordinating development work, making implementation decisions, reviewing code, and owning technical delivery with the team.',
+        },
+    ],
+};
 
-    Key Features:<br/>
-    <ul>
-      <li>🎥 Real-time video streaming and analysis</li>
-      <li>🤖 AI-powered object and event detection</li>
-      <li>📊 Interactive analytics dashboard</li>
-      <li>🗺️ Map visualization and tracking</li>
-      <li>⚙️ Advanced drone settings and configuration</li>
-    </ul><br/>
+export const MY_STACK: Record<string, IStackItem[]> = {
+    Frontend: [
+        { name: 'React', icon: '/logo/react.png' },
+        { name: 'Next.js', icon: '/logo/next.png' },
+        { name: 'TypeScript', icon: '/logo/ts.png' },
+        { name: 'JavaScript', icon: '/logo/js.png' },
+        { name: 'Tailwind CSS', icon: '/logo/tailwind.png' },
+        { name: 'Redux', icon: '/logo/redux.png' },
+        { name: 'Framer Motion', icon: '/logo/framer-motion.png' },
+    ],
+    Backend: [
+        { name: 'Python' },
+        { name: 'FastAPI', icon: '/logo/FastAPI.png' },
+        { name: 'Node.js', icon: '/logo/node.png' },
+        { name: 'Express.js', icon: '/logo/express.png' },
+    ],
+    'AI / ML': [
+        { name: 'Hugging Face', icon: '/logo/huggingface.png' },
+        { name: 'LLM Integrations' },
+        { name: 'LangChain' },
+        { name: 'PyTorch', icon: '/logo/PyTorch.png' },
+        { name: 'TensorFlow', icon: '/logo/tensor.png' },
+    ],
+    Databases: [
+        { name: 'PostgreSQL', icon: '/logo/postgreSQL.png' },
+        { name: 'MySQL', icon: '/logo/mysql.svg' },
+        { name: 'MongoDB', icon: '/logo/mongodb.svg' },
+    ],
+    'Infrastructure & DevOps': [
+        { name: 'Docker', icon: '/logo/docker.svg' },
+        { name: 'AWS', icon: '/logo/aws.png' },
+        { name: 'Vercel' },
+    ],
+    'Engineering Tools': [
+        { name: 'Git', icon: '/logo/git.png' },
+        { name: 'GitHub', icon: '/logo/github.png' },
+        { name: 'Postman', icon: '/logo/Postman.png' },
+        { name: 'SQLAlchemy' },
+        { name: 'Alembic' },
+        { name: 'MLflow' },
+    ],
+};
 
-    Technical Highlights:
-    <ul>
-      <li>Integrated Hugging Face Inference API for semantic document analysis</li>
-      <li>Used React hooks for dynamic UI interactions and data flow</li>
-      <li>Backend built with FastAPI for lightweight API handling</li>
-      <li>Model recognising threshold 85%</li>
-      <li>Clean separation of components and services for scalability</li>
-    </ul>
-  `,
-  role: `
-    Full-Stack Developer <br/>
-    Led end-to-end development of the AI-enabled system:
-    <ul>
-      <li>🚀 Backend: Developed FastAPI endpoints to interface with Hugging Face models</li>
-      <li>💻 Frontend: Built the entire UI in React with modular, responsive components</li>
-      <li>🔐 API Integration: Handled model requests securely and efficiently</li>
-      <li>📦 Deployment: Hosted the entire app on Vercel for seamless access</li>
-    </ul>
-  `,
-  techStack: [
-    'React.js',
-    'FastAPI',
-    'Hugging Face Transformers',
-    'Vercel',
-    'TypeScript',
-    'Python',
-    'REST API'
-  ],
-  thumbnail: '/projects/long/drone.png',
-  longThumbnail: '/projects/images/drone.png',
-  images: [
-    '/projects/images/drone-4.png',
-    '/projects/images/drone-2.png',
-    '/projects/images/drone-3.png',
-    '/projects/images/drone-1.png',
-  ],
-},
+export const MY_EXPERIENCE: IExperience[] = [
     {
-        title: 'CivicLens',
-        slug: 'civiclens',
-        video: '/projects/civic-video.mp4',
-        liveUrl: 'https://civiclens-kct2ujqhh-trons-projects-6218f3d8.vercel.app/', // Backend hosting expired, so no live URL for now
-        year: 2025,
-        description: `
-          CivicLens is an AI-powered platform that processes government PDFs to extract and summarize key information, making complex documents easy to understand.
-          <br/><br/>
-          ⚠️ **Note:** The backend is currently inactive due to the expiration of the free hosting trial. To test the complete functionality, clone the repository and run it locally by following the setup instructions below.<br /><br/>
-          <b>Refer the video below for a quick demo of the project.</b><br /><br/>
-          
-          Key Features:<br/>
-          <ul>
-            <li>🤖 AI-driven document parsing using HuggingFace NLP models</li>
-            <li>📄 Upload and analyze government PDFs efficiently</li>
-            <li>⚡ Fast frontend UI built with React for smooth user experience</li>
-            <li>🔗 Backend API powered by FastAPI to handle AI inference requests</li>
-            <li>🛠️ Modular code structure for easy maintenance and updates</li>
-          </ul><br/>
-          
-          Technical Highlights:<br/>
-          <ul>
-            <li>React.js frontend with environment variables for HuggingFace API integration</li>
-            <li>FastAPI backend serving AI-powered endpoints (requires local deployment)</li>
-            <li>REST API communication between frontend and backend</li>
-            <li>Use of HuggingFace API for advanced NLP tasks</li>
-          </ul>
-        `,
-        role: `
-          Full-Stack Developer <br/>
-          Responsible for:<br/>
-          <ul>
-            <li>⚙️ Building the React frontend and integrating HuggingFace API calls</li>
-            <li>🔧 Developing FastAPI backend endpoints to support AI model inference</li>
-            <li>📦 Managing API keys securely with environment variables</li>
-            <li>📁 Structuring the project for scalability and easy collaboration</li>
-            <li>🎥 Documenting project functionality through demo videos due to hosting limits</li>
-          </ul>
-        `,
-        techStack: [
-          'React.js',
-          'FastAPI',
-          'HuggingFace API',
-          'REST API',
-          'JavaScript',
-          'Python',
-          'Next',
+        title: 'Tech Lead / Technical Team Lead',
+        company: 'Stackly',
+        duration: 'May 2026 – Present',
+        type: 'full-time',
+        description:
+            'Currently working as a Technical Team Lead, leading frontend engineering while contributing to full-stack product development and technical implementation.',
+        responsibilities: [
+            'Leading frontend engineering and technical implementation',
+            'Working with React and TypeScript on product features',
+            'Contributing to backend services and API integrations',
+            'Working with FastAPI and SQL-based systems',
+            'Coordinating development and reviewing implementation decisions',
+            'Contributing to authentication, role-based access, integrations, and application workflows',
+            'Taking ownership of technical delivery',
         ],
-        thumbnail: '/projects/long/civic-thumbnail.png',
-        longThumbnail: '/projects/images/civic-thumbnail.png',
-        images: [
-          '/projects/images/civic-1.png',
-          '/projects/images/civic-2.png',
-          '/projects/images/civic-3.png',
-          '/projects/images/civic-4.png',
-          '/projects/images/civic-5.png',
-          '/projects/images/civic-6.png', 
-        ],
-      },      
-    {
-        title: 'Expense Tracker',
-        slug: 'expense-tracker',
-        liveUrl: 'https://expense-tracker-kohl-one-59.vercel.app/',
-        year: 2025,
-        description: `
-     A responsive web application that helps users track their daily income and expenses. 
-     The app provides a clear breakdown of financial transactions and offers insights into spending habits through visual charts.<br/> <br/>
-      
-      Key Features:<br/>
-      <ul>
-        <li>🛠️ Service Display System: Add, edit, and delete income and expense entries</li>
-        <li>✍️ State Management: Display current balance, total income, and expenses</li>
-        <li>🛒 Product Catalog: Categorize transactions with labels</li>
-        <li>📱 Fully Responsive: Visual representation of financial data using charts</li>
-        <li>⚡ Fast Performance: Responsive design suitable for mobile and desktop</li>
-      </ul><br/>
-      
-      Technical Highlights:
-      <ul>
-        <li>Used React hooks (useState, useEffect) for state and lifecycle management</li>
-        <li>LocalStorage integration for persistent data storage</li>
-        <li>Dynamic rendering of components based on data changes</li>
-        <li>Modular and reusable component structure</li>
-      </ul>
-      `,
-        role: `
-      Full-Stack Developer <br/>
-      Owned the development lifecycle:
-      <ul>
-        <li>✅ Backend: Configured Payload CMS with custom collections for services, blogs, and products</li>
-        <li>🎨 Frontend: Built all UI components using Tailwind CSS and shadcn</li>
-        <li>🔄 State Management: Implemented client-side data fetching and caching</li>
-        <li>🖥️ CMS Customization: Created admin interfaces for content editors</li>
-        <li>🚀 Deployment: Set up CI/CD pipeline for Vercel hosting</li>
-        <li>🧩 Visualization: Added Chart.js for better representation</li>
-      </ul>
-      `,
-        techStack: [
-            'Chart.js',
-            'React.js',
-            'Tailwind CSS',
-            'shadcn',
-            'Local Storage',
-            'React Hook Form',
-            'Vercel',
-        ],
-        thumbnail: '/projects/long/mock-exp.png',
-        longThumbnail: '/projects/images/expense-long.png',
-        images: [
-            '/projects/images/expense-1.png',
-            '/projects/images/expense-2.png',
+        technologies: [
+            'React',
+            'TypeScript',
+            'FastAPI',
+            'SQL',
+            'Authentication',
+            'API Integrations',
         ],
     },
     {
-        title: 'NomadStay',
-        slug: 'nomadstay',
+        title: 'AI Associate',
+        company: 'Spectrum Consultancy',
+        duration: 'December 2025 – January 2026',
+        type: 'contract',
+        description:
+            'Worked as an AI Associate on an NVIDIA-related engagement through Spectrum Consultancy, contributing to AI data operations.',
+        responsibilities: [
+            'Contributed to AI data operations for an NVIDIA-related project',
+            'Supported data workflows and operational tasks around AI systems',
+        ],
+        technologies: ['AI Data Operations', 'Python'],
+    },
+    {
+        title: 'Freelance AI / Full-Stack Engineer',
+        company: 'Independent',
+        duration: '2024 – 2025',
+        type: 'freelance',
+        description:
+            'Worked independently with multiple AI startups on software development and AI integrations.',
+        responsibilities: [
+            'Built business websites and web applications',
+            'Integrated AI models into existing software products',
+            'Handled frontend and backend implementation',
+            'Built product interfaces and software workflows',
+        ],
+        technologies: [
+            'React',
+            'Next.js',
+            'Node.js',
+            'Python',
+            'FastAPI',
+            'AI Integrations',
+        ],
+    },
+    {
+        title: 'Software Engineering Intern',
+        company: 'Springworks',
+        duration: 'July 2023 – April 2024',
+        type: 'internship',
+        description:
+            'Worked with a blockchain and HR management platform and gained professional software development experience.',
+        responsibilities: [
+            'Contributed to software development on a blockchain and HR management platform',
+            'Collaborated with the engineering team in a professional development environment',
+        ],
+        technologies: ['JavaScript', 'React', 'Web Development'],
+    },
+];
+
+export const PROJECTS: IProject[] = [
+    {
+        title: 'CivicLens 2.0',
+        slug: 'civiclens',
+        category: 'AI Document Intelligence Platform',
+        year: 2025,
+        status: 'ongoing',
+        statusNote:
+            'Actively evolving. Some planned capabilities are still in progress.',
+        video: '/projects/civic-video.mp4',
+        liveUrl:
+            'https://civiclens-kct2ujqhh-trons-projects-6218f3d8.vercel.app/',
+        thumbnail: '/projects/long/civic-thumbnail.png',
+        longThumbnail: '/projects/images/civic-thumbnail.png',
+        images: [
+            '/projects/images/civic-1.png',
+            '/projects/images/civic-2.png',
+            '/projects/images/civic-3.png',
+            '/projects/images/civic-4.png',
+            '/projects/images/civic-5.png',
+            '/projects/images/civic-6.png',
+        ],
         techStack: [
             'React',
-            'Redux',
-            'Stripe Payment Integration',
-            'Tailwind CSS',
-            'Framer Motion',
-            'debouncing',
-            'Api Integration',
+            'Next.js',
+            'FastAPI',
+            'Python',
+            'Hugging Face',
+            'PostgreSQL',
+            'SQLAlchemy',
+            'Alembic',
+            'MLflow',
         ],
-        thumbnail: '/projects/long/nom-long.png',
-        longThumbnail: '/projects/thumbnail/nom-thumb.png',
+        overview:
+            'An AI-powered platform designed to process government documents and make complex information easier to understand through document ingestion, extraction, and intelligent analysis.',
+        description: `
+            CivicLens is an AI-powered document intelligence platform focused on government PDFs.
+            It combines document ingestion, backend API architecture, database persistence, and AI-assisted analysis
+            so complex public documents become easier to navigate and understand.<br/><br/>
+            This project is actively evolving. The architecture continues to mature around maintainable backend layers,
+            document lifecycle management, and practical AI integration.
+        `,
+        problem:
+            'Government and policy documents are dense, long, and difficult for non-specialists to parse quickly. Manual review does not scale when users need summaries, structured insights, and searchable document understanding.',
+        whyBuilt:
+            'To build a practical product around document intelligence — not a demo notebook — with a real frontend, API layer, persistence model, and AI analysis workflow that can grow over time.',
+        role: `
+            Full-Stack & AI Product Engineer<br/>
+            Owning product direction and engineering implementation across the stack:
+            <ul>
+              <li>Frontend application structure and document-facing UI</li>
+              <li>FastAPI backend architecture and API design</li>
+              <li>PostgreSQL modeling with SQLAlchemy and Alembic migrations</li>
+              <li>Document ingestion, insight management, and AI analysis flows</li>
+              <li>Separation of application layers for maintainability</li>
+            </ul>
+        `,
+        architecture: [
+            'Frontend (React / Next.js)',
+            'FastAPI API Layer',
+            'Document Processing',
+            'AI Integration (Hugging Face)',
+            'PostgreSQL + SQLAlchemy',
+        ],
+        highlights: [
+            'PDF ingestion and processing',
+            'Backend API architecture',
+            'Database modeling and persistence',
+            'SQLAlchemy models and Alembic migrations',
+            'Document and insight management',
+            'AI-powered document analysis',
+            'Clear separation of application layers',
+        ],
+        challenges: [
+            'Designing a backend that can grow beyond a single inference endpoint',
+            'Modeling documents and insights so analysis results remain queryable',
+            'Keeping AI integration practical while the product is still evolving',
+            'Balancing hosted demos with local-first development when infrastructure is limited',
+        ],
+        decisions: [
+            'Chose FastAPI for a focused Python API layer around document and AI workflows',
+            'Introduced SQLAlchemy and Alembic early to keep schema changes intentional',
+            'Separated frontend, API, processing, and persistence concerns instead of collapsing everything into one script',
+            'Treated MLflow as supporting infrastructure for experiment tracking where useful, not as a product surface',
+        ],
+        implementation: [
+            'Built document-facing React/Next.js interfaces for upload and review flows',
+            'Implemented FastAPI endpoints for document and analysis workflows',
+            'Persisted documents and related insights in PostgreSQL',
+            'Wired AI analysis through Hugging Face integrations',
+            'Used migrations to evolve the data model as features matured',
+        ],
+    },
+    {
+        title: 'Safeguard AI',
+        slug: 'safeguard-ai-drone-surveillance',
+        category: 'AI & Computer Vision',
+        year: 2025,
+        status: 'completed',
+        liveUrl: 'https://drone-surveillance.vercel.app/',
+        thumbnail: '/projects/long/drone.png',
+        longThumbnail: '/projects/images/drone-1.png',
         images: [
-            '/projects/images/nomad-1.png',
-            '/projects/images/nomad-2.png',
-            '/projects/images/nomad-3.png',
-            '/projects/images/nomad-4.png',
-            '/projects/images/nomad-5.png',
+            '/projects/images/drone-4.png',
+            '/projects/images/drone-2.png',
+            '/projects/images/drone-3.png',
+            '/projects/images/drone-1.png',
         ],
-        liveUrl: 'https://roombnb.vercel.app/',
-        year: 2024,
-        description: `A full-stack web application inspired by Airbnb, allowing users to browse, book, and list rental properties. 
-        It mimics the core functionalities of a property rental platform with user authentication and property management.`,
-        role: `As the Fullstack developer, I: <br/>
-        - Built the frontend from scratch using React, Redux, RTK Query, and Tailwind CSS.<br/>
-        - Developed dynamic filtering logic for the product search page with admin-configurable parameters.<br/>
-        - Integrated multi-language support with React i18n, including RTL handling.<br/>
-        -Booking functionality with availability checks, Add, update, and delete property listings,User authentication and session management. <br/>
-        - Delivered a responsive, user-friendly interface in collaboration with the UI/UX designer.`,
+        techStack: [
+            'React',
+            'TypeScript',
+            'FastAPI',
+            'Python',
+            'Hugging Face',
+            'Computer Vision',
+        ],
+        overview:
+            'An AI-powered drone surveillance platform focused on visual analysis, object detection, monitoring, and interactive surveillance workflows.',
+        description: `
+            Safeguard AI is a browser-based surveillance dashboard that connects visual analysis workflows
+            with an interactive monitoring interface. It integrates Hugging Face computer vision capabilities
+            through a FastAPI backend and presents results in a React dashboard.
+        `,
+        problem:
+            'Surveillance review often requires switching between raw media, detection tooling, and reporting views. Teams need a single interface that connects visual analysis with monitoring workflows.',
+        whyBuilt:
+            'To explore a full-stack AI product pattern: computer vision inference on the backend, clear API contracts, and a dashboard that turns model output into usable monitoring workflows.',
+        role: `
+            Full-Stack Developer<br/>
+            End-to-end implementation of the AI-enabled surveillance dashboard:
+            <ul>
+              <li>Built FastAPI endpoints to interface with Hugging Face models</li>
+              <li>Developed the React/TypeScript monitoring UI</li>
+              <li>Connected frontend and backend for analysis workflows</li>
+              <li>Deployed the application for demonstration and review</li>
+            </ul>
+        `,
+        architecture: [
+            'React Dashboard',
+            'FastAPI Backend',
+            'Hugging Face Inference',
+            'Monitoring UI / Visualization',
+        ],
+        highlights: [
+            'AI model integration for visual analysis',
+            'Video and image analysis workflows',
+            'Backend API development with FastAPI',
+            'Interactive monitoring dashboard',
+            'Data visualization for detection results',
+            'Frontend/backend communication over REST APIs',
+        ],
+        challenges: [
+            'Making inference results usable inside an interactive dashboard rather than as isolated API responses',
+            'Keeping frontend state and backend analysis flows synchronized',
+            'Balancing demo responsiveness with model latency',
+        ],
+        decisions: [
+            'Used Hugging Face inference APIs instead of self-hosting heavy vision models for the product surface',
+            'Kept FastAPI as a thin orchestration layer between the UI and model endpoints',
+            'Focused the UI on monitoring and review rather than trying to recreate a full GIS platform',
+        ],
+        implementation: [
+            'Implemented React dashboard views for monitoring and analysis',
+            'Created FastAPI services for model requests and response handling',
+            'Integrated object/event-oriented computer vision capabilities via Hugging Face',
+            'Deployed the frontend application on Vercel',
+        ],
+    },
+    {
+        title: 'AgentBus',
+        slug: 'agentbus',
+        category: 'Open Source Engineering',
+        year: 2025,
+        status: 'ongoing',
+        statusNote:
+            'Open-source contribution. Confirm latest pull request status on GitHub before treating any item as merged.',
+        sourceCode: 'https://github.com/StaysUp/agentbus-cockpit',
+        thumbnail: '/projects/long/more.png',
+        longThumbnail: '/projects/long/more.png',
+        images: ['/projects/images/more-1.png', '/projects/images/more-2.png'],
+        techStack: ['TypeScript', 'React', 'Debugging', 'Open Source'],
+        overview:
+            'An open-source engineering contribution to AgentBus Cockpit — a reference cockpit for agent turns, model calls, costs, and conversation inspection.',
+        description: `
+            AgentBus represents practical open-source engineering work: understanding an unfamiliar codebase,
+            investigating implementation bugs, identifying edge cases, and collaborating through pull requests.
+        `,
+        problem:
+            'Open-source tooling only improves when contributors can enter an unfamiliar codebase, reproduce issues carefully, and ship fixes that hold up under review.',
+        whyBuilt:
+            'To contribute beyond personal projects — practicing debugging, investigation, testing, and collaboration inside a real shared codebase.',
+        role: `
+            Open Source Contributor<br/>
+            Focused on investigation and implementation quality:
+            <ul>
+              <li>Understanding an unfamiliar codebase</li>
+              <li>Investigating implementation bugs</li>
+              <li>Identifying edge cases</li>
+              <li>Fixing issues with appropriate tests</li>
+              <li>Collaborating through pull request review</li>
+            </ul>
+        `,
+        architecture: [
+            'AgentBus Cockpit UI',
+            'Public AgentBus API',
+            'Session / Turn Inspection',
+        ],
+        highlights: [
+            'Codebase investigation in an unfamiliar project',
+            'Bug isolation and edge-case analysis',
+            'Implementation fixes with tests where appropriate',
+            'Pull request collaboration',
+        ],
+        challenges: [
+            'Orienting quickly inside someone else’s architecture and conventions',
+            'Reproducing subtle bugs before changing behavior',
+            'Keeping changes scoped enough for clean review',
+        ],
+        decisions: [
+            'Prioritized understanding root cause before proposing a fix',
+            'Kept contribution scope tight around the investigated issue',
+            'Used the public repository and PR process as the collaboration surface',
+        ],
+        implementation: [
+            'Investigated cockpit behavior around sessions, turns, and model call inspection',
+            'Worked from a personal fork for contribution workflow',
+            'Prepared changes intended for review against the upstream repository',
+        ],
+    },
+    {
+        title: 'LOOP',
+        slug: 'loop',
+        category: 'Independent Software & AI Agency',
+        year: 2026,
+        status: 'Ongoing',
+        liveUrl: 'https://loop-kappa-puce.vercel.app/',
+        thumbnail: '/projects/thumbnail/loop.png',
+        longThumbnail: '/projects/images/loop-1.png',
+        images: [
+            '/projects/images/loop-1.png',
+            '/projects/images/loop-2.png',
+            '/projects/images/loop-3.png',
+            '/projects/images/loop-4.png',
+            '/projects/images/loop-5.png',
+        ],
+        techStack: [
+            'Next.js',
+            'React',
+            'Cloudflare Workers',
+            'Resend',
+            'API Integration',
+            'Vercel',
+        ],
+        overview:
+            'LOOP is an independent digital product and software initiative focused on building websites, web applications, custom software, AI integrations, and automation solutions.',
+        description: `
+            LOOP is the public face of an independent software and AI initiative.
+            The work includes the agency website itself, frontend engineering, contact API implementation,
+            Cloudflare Workers, Resend email delivery, and deployment.
+        `,
+        problem:
+            'Independent product and engineering work needs a credible public surface — a site that explains services clearly and can actually receive and route inbound contact.',
+        whyBuilt:
+            'To create a working agency presence with real frontend craft and a production contact path, not just a static brochure page.',
+        role: `
+            Founder / Builder<br/>
+            Built and shipped the public site and contact infrastructure:
+            <ul>
+              <li>Designed and engineered the agency website</li>
+              <li>Implemented frontend experiences</li>
+              <li>Built the contact API path</li>
+              <li>Integrated Cloudflare Workers and Resend</li>
+              <li>Handled deployment and API wiring</li>
+            </ul>
+        `,
+        architecture: [
+            'Next.js Frontend',
+            'Contact API',
+            'Cloudflare Workers',
+            'Resend Email Delivery',
+        ],
+        highlights: [
+            'Agency website frontend engineering',
+            'Contact API implementation',
+            'Cloudflare Workers integration',
+            'Resend email delivery',
+            'API integration and deployment',
+        ],
+        challenges: [
+            'Keeping the marketing site fast while supporting a reliable contact workflow',
+            'Wiring serverless email delivery without overcomplicating the stack',
+        ],
+        decisions: [
+            'Used Cloudflare Workers for a lightweight contact API edge',
+            'Chose Resend for transactional email delivery',
+            'Kept the public site focused on services and inbound conversation rather than a heavy CMS',
+        ],
+        implementation: [
+            'Shipped the LOOP website at loop-kappa-puce.vercel.app',
+            'Implemented contact submission handling through Workers + Resend',
+            'Deployed and validated the end-to-end contact path',
+        ],
     },
     {
         title: 'Legislate AI',
         slug: 'legislate-ai',
-        techStack: [
-            'Hugging Face',
-            'LangChain',
-            'FastAPI',
-            'Bert',
-            'tesseract',
-            'React.js',
-            'Postgressql',
-            'Tailwind CSS',
-        ],
+        category: 'AI Legal Technology',
+        year: 2025,
+        status: 'ongoing',
+        statusNote:
+            'Product and research surface continue to evolve. Only implemented capabilities are listed.',
         thumbnail: '/projects/thumbnail/legis.png',
         longThumbnail: '/projects/long/legis-1.png',
         images: [
@@ -352,118 +507,112 @@ export const PROJECTS: IProject[] = [
             '/projects/images/legis-4.png',
             '/projects/images/legis-5.png',
         ],
-        liveUrl: '/',
-        year: 2025,
-        description:
-            'Legislate AI is an intelligent web-based tool designed to help users—lawyers, policymakers, startups, and citizens—interact with complex legal and policy documents. By leveraging advanced natural language processing, it enables effortless document uploads, contextual question answering, and critical clause analysis, bringing AI-powered legal insight to everyone.',
-        role: `As the Founding Engineer and business owner, I:<br/>
-        - Designed and developed the platform end-to-end using React.js, PostgreSQL, MongoDB, and Tailwind CSS.<br/>
-        - Visualize clause similarity across laws or precedents<br/>
-        - Ask natural-language questions and get accurate, clause-level answers, Voice-based legal notes (planned)
-        <br/>
-    Technical Highlights:
-      <ul>
-        <li>OCR integration (Tesseract/EasyOCR) for scanned document parsing</li>
-        <li>Fine-tuned LLMs (Legal-BERT, Longformer) for deep legal context understanding</li>
-        <li>Semantic vector search with FAISS/ChromaDB for document similarity</li>
-        <li>LangChain for dynamic and chainable QA workflows</li>
-        <li>Multi-model orchestration for tasks like QA, summarization, classification, and similarity</li>
-      </ul>
-        `,
-    },
-    {
-        title: 'Job Board',
-        slug: 'job-board',
         techStack: [
-            'React.js',
-            'Redux',
-            'Tailwind CSS',
-            'Local storage',
-            'Framer Motion',
+            'React',
+            'FastAPI',
+            'Python',
+            'LangChain',
+            'Hugging Face',
+            'PostgreSQL',
         ],
-        thumbnail: '/projects/thumbnail/job-board.png',
-        longThumbnail: '/projects/long/job-board.png',
-        images: [
-            '/projects/images/job.png',
-            '/projects/images/job-2.png',
-            '/projects/images/job-3.png',
+        overview:
+            'An AI-powered legal document platform designed to help users interact with complex legal and policy documents.',
+        description: `
+            Legislate AI helps users work with dense legal and policy material through document processing,
+            contextual search, and AI-assisted question answering backed by a Python API and PostgreSQL persistence.
+        `,
+        problem:
+            'Legal and policy documents are difficult to query conversationally. Users need more than keyword search — they need contextual retrieval and answers grounded in the source material.',
+        whyBuilt:
+            'To explore AI-assisted legal document interaction as a product surface: upload, process, search, and ask questions against complex source documents.',
+        role: `
+            Product Engineer<br/>
+            Built the application across frontend, backend, and AI workflow integration:
+            <ul>
+              <li>React interfaces for document interaction</li>
+              <li>FastAPI backend services</li>
+              <li>Document processing and contextual search flows</li>
+              <li>AI-powered question answering with LangChain / Hugging Face integrations</li>
+              <li>PostgreSQL-backed persistence</li>
+            </ul>
+        `,
+        architecture: [
+            'React Frontend',
+            'FastAPI Backend',
+            'Document Processing',
+            'LangChain / Hugging Face',
+            'PostgreSQL',
         ],
-        liveUrl: 'https://job-board-eta-nine.vercel.app/',
-        year: 2024,
-        description:
-            'A simple and responsive job board application where users can browse job listings, view detailed job descriptions, and filter opportunities based on company, role, or location. Built for practicing job listing management with modern UI and basic interactivity.',
-        role: `As the frontend developer, I:<br/>
-        - Built the frontend using React, Redux, React Data, and Tailwind CSS.<br/>
-        - Display a list of job postings with role, company, and location<br/>
-        - Responsive design optimized for mobile and desktop<br/>
-        - Implemented real-time tag-based filtering with React state`,
-    },
-    {
-        title: 'Condoco',
-        slug: 'condoco',
-        techStack: ['HTML', 'CSS & SCSS', 'Javascript', 'Bootstrap'],
-        thumbnail: '/projects/thumbnail/condoco.png',
-        longThumbnail: '/projects/long/condo.png',
-        images: [
-            '/projects/images/condo-1.png',
-            '/projects/images/condo-2.png',
-            '/projects/images/condo-3.png',
-            '/projects/images/condo-4.png',
+        highlights: [
+            'Document processing workflows',
+            'OCR integration where implemented',
+            'Contextual document search',
+            'AI-powered question answering',
+            'Backend integration with FastAPI and PostgreSQL',
         ],
-        liveUrl: 'https://condocore.netlify.app/',
-        year: 2023,
-        description:
-            'CondoCore is a sleek and minimal personal portfolio website designed to showcase projects, skills, and professional background. It highlights full-stack development experience through well-organized sections including project showcases, tech stack, and contact options. The site also serves as a live demonstration of front-end UI/UX design capabilities.',
-        role: `As a Frontend Developer, I:<br/>
-        - Implemented Responsive design optimized for all screen sizes
-        - Developed the frontend using HTML, CSS, and Javascript
-        - Scroll-based navigation for smooth user experience
-        - Implemented smooth animations and transitions using CSS`
-    },
-    {
-        title: 'MoreProjects',
-        slug: 'moreProjects',
-        techStack: ['React', 'HTML', 'CSS', 'Tailwind CSS'],
-        thumbnail: '/projects/thumbnail/more.png',
-        longThumbnail: '/projects/long/more.png',
-        images: [
-            '/projects/images/more-1.png',
-            '/projects/images/more-2.png',
+        challenges: [
+            'Keeping answers grounded in source documents instead of generic model output',
+            'Handling long legal text within practical retrieval and response workflows',
+            'Avoiding over-claiming experimental capabilities as production features',
         ],
-        liveUrl: 'https://muzafarsm.netlify.app/',
-        year: 2023,
-        description: `Explore more of my projects and contributions .<br/><br/>
-
-            Dive into more projects that reflect my passion for building impactful web experiences.
-            Browse additional projects showcasing my frontend, backend, and full-stack development skills.`,
-        role: ``,
+        decisions: [
+            'Used LangChain for chainable QA workflows rather than one-off prompt scripts',
+            'Kept PostgreSQL as the system of record for documents and related application data',
+            'Only surfaced OCR and retrieval features that were actually wired into the product path',
+        ],
+        implementation: [
+            'Built React UI for document interaction and Q&A',
+            'Implemented FastAPI endpoints for processing and retrieval workflows',
+            'Integrated Hugging Face / LangChain pieces for contextual answering',
+            'Persisted application data in PostgreSQL',
+        ],
     },
 ];
 
-export const MY_EXPERIENCE = [
+export const OPEN_SOURCE: IOpenSourceContribution[] = [
     {
-        title: 'Associate - AI data Operations',
-        company: 'Nvidia',
-        duration: 'Dec 2025 - Present',
+        repository: 'AgentBus Cockpit',
+        problem:
+            'Needed careful investigation inside an unfamiliar open-source cockpit codebase — sessions, turns, model calls, and edge-case behavior around inspection workflows.',
+        contribution:
+            'Contributed through practical debugging, code investigation, edge-case identification, implementation fixes, and pull request collaboration from a personal fork.',
+        technologies: ['TypeScript', 'React', 'Open Source', 'Debugging'],
+        status: 'under review',
+        githubUrl: 'https://github.com/StaysUp/agentbus-cockpit',
+        // Confirm and replace with the exact PR URL when available
+        // pullRequestUrl: 'https://github.com/StaysUp/agentbus-cockpit/pull/XX',
+    },
+];
+
+export const PHILOSOPHY: IPhilosophyItem[] = [
+    {
+        title: 'Understand first',
+        description:
+            'Understand the problem before writing code. Clear requirements beat clever guesses.',
     },
     {
-        title: 'Software Engineer (Intern)',
-        company: 'Springworks',
-        duration: 'Jul 2023 - Apr 2024',
+        title: 'Prefer maintainability',
+        description:
+            'Prefer maintainable solutions over unnecessary complexity. Simple systems age better.',
     },
     {
-        title: 'Frontend Developer (Freelance)',
-        company: 'Outlook',
-        duration: 'Mar 2025 - Present',
+        title: 'Think in products',
+        description:
+            'Think about the complete product, not only the assigned component.',
     },
     {
-        title: 'FRONTEND ENGINEER',
-        company: 'Coverhunt',
-        duration: 'Jun 2024 - Jan 2025',
+        title: 'Debug systematically',
+        description:
+            'Debug systematically and understand the underlying cause before patching symptoms.',
     },
     {
-        title: 'Founding Engineer',
-        company: 'Legalize AI',
-        duration: 'Apr 2025 - Present',
+        title: 'Build for real use',
+        description:
+            'Build with real users and business requirements in mind, not just technical novelty.',
+    },
+    {
+        title: 'Own delivery',
+        description:
+            'Take ownership from implementation to delivery — including the details that make software actually ship.',
     },
 ];

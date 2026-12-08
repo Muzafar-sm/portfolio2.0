@@ -3,32 +3,15 @@ import { cn } from '@/lib/utils';
 import { useState } from 'react';
 import { MoveUpRight } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { GENERAL_INFO, SOCIAL_LINKS } from '@/lib/data';
+import { GENERAL_INFO, NAV_LINKS, SOCIAL_LINKS } from '@/lib/data';
 
 const COLORS = [
     'bg-yellow-500 text-black',
     'bg-blue-500 text-white',
     'bg-teal-500 text-black',
     'bg-indigo-500 text-white',
-];
-
-const MENU_LINKS = [
-    {
-        name: 'Home',
-        url: '/',
-    },
-    {
-        name: 'About Me',
-        url: '/#about-me',
-    },
-    {
-        name: 'Experience',
-        url: '/#my-experience',
-    },
-    {
-        name: 'Projects',
-        url: '/#selected-projects',
-    },
+    'bg-rose-500 text-white',
+    'bg-emerald-500 text-black',
 ];
 
 const Navbar = () => {
@@ -43,6 +26,9 @@ const Navbar = () => {
                         'group size-12 absolute top-5 right-5 md:right-10 z-[2]',
                     )}
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
+                    aria-expanded={isMenuOpen}
+                    aria-controls="site-navigation"
+                    aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
                 >
                     <span
                         className={cn(
@@ -73,9 +59,12 @@ const Navbar = () => {
                     },
                 )}
                 onClick={() => setIsMenuOpen(false)}
+                aria-hidden
             ></div>
 
-            <div
+            <nav
+                id="site-navigation"
+                aria-label="Primary"
                 className={cn(
                     'fixed top-0 right-0 h-[100dvh] w-[500px] max-w-[calc(100vw-3rem)] transform translate-x-full transition-transform duration-700 z-[3] overflow-hidden gap-y-14',
                     'flex flex-col lg:justify-center py-10',
@@ -112,12 +101,12 @@ const Navbar = () => {
                                 ))}
                             </ul>
                         </div>
-                        <div className="">
+                        <div>
                             <p className="text-muted-foreground mb-5 md:mb-8">
                                 MENU
                             </p>
                             <ul className="space-y-3">
-                                {MENU_LINKS.map((link, idx) => (
+                                {NAV_LINKS.map((link, idx) => (
                                     <li key={link.name}>
                                         <button
                                             onClick={() => {
@@ -129,7 +118,7 @@ const Navbar = () => {
                                             <span
                                                 className={cn(
                                                     'size-3.5 bg-white/20 rounded-full flex items-center justify-center group-hover:scale-[200%] transition-all',
-                                                    COLORS[idx],
+                                                    COLORS[idx % COLORS.length],
                                                 )}
                                             >
                                                 <MoveUpRight
@@ -152,7 +141,7 @@ const Navbar = () => {
                         {GENERAL_INFO.email}
                     </a>
                 </div>
-            </div>
+            </nav>
         </>
     );
 };

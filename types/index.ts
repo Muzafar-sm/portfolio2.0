@@ -1,7 +1,4 @@
 export type Next_Page_Url = string;
-// UrlObject;
-// | __next_route_internal_types__.StaticRoutes
-// | __next_route_internal_types__.DynamicRoutes;
 
 export type Variant =
     | 'primary'
@@ -14,6 +11,8 @@ export type Variant =
     | 'dark'
     | 'link'
     | 'no-color';
+
+export type ProjectStatus = 'ongoing' | 'completed' | 'archived' | 'maintenance';
 
 export interface IProject {
     title: string;
@@ -28,4 +27,45 @@ export interface IProject {
     slug: string;
     liveUrl?: string;
     sourceCode?: string;
+    category?: string;
+    overview?: string;
+    problem?: string;
+    whyBuilt?: string;
+    architecture?: string[];
+    challenges?: string[];
+    decisions?: string[];
+    implementation?: string[];
+    highlights?: string[];
+    status?: ProjectStatus;
+    statusNote?: string;
+}
+
+export interface IExperience {
+    title: string;
+    company: string;
+    duration: string;
+    description: string;
+    responsibilities: string[];
+    technologies: string[];
+    type?: 'full-time' | 'contract' | 'freelance' | 'internship';
+}
+
+export interface IOpenSourceContribution {
+    repository: string;
+    problem: string;
+    contribution: string;
+    technologies: string[];
+    status: 'merged' | 'under review' | 'open' | 'fork';
+    githubUrl: string;
+    pullRequestUrl?: string;
+}
+
+export interface IStackItem {
+    name: string;
+    icon?: string;
+}
+
+export interface IPhilosophyItem {
+    title: string;
+    description: string;
 }

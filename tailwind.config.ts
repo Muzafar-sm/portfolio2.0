@@ -14,8 +14,10 @@ export default {
                 background: {
                     DEFAULT: 'hsl(var(--background))',
                     light: 'hsl(var(--background-light))',
+                    elevated: 'hsl(var(--background-elevated))',
                 },
                 foreground: 'hsl(var(--foreground))',
+                chrome: 'hsl(var(--chrome))',
                 card: {
                     DEFAULT: 'hsl(var(--card))',
                     foreground: 'hsl(var(--card-foreground))',

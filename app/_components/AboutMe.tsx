@@ -1,4 +1,5 @@
 'use client';
+import { ABOUT } from '@/lib/data';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
@@ -11,6 +12,11 @@ const AboutMe = () => {
 
     useGSAP(
         () => {
+            const prefersReducedMotion = window.matchMedia(
+                '(prefers-reduced-motion: reduce)',
+            ).matches;
+            if (prefersReducedMotion) return;
+
             const tl = gsap.timeline({
                 scrollTrigger: {
                     id: 'about-me-in',
@@ -32,6 +38,11 @@ const AboutMe = () => {
 
     useGSAP(
         () => {
+            const prefersReducedMotion = window.matchMedia(
+                '(prefers-reduced-motion: reduce)',
+            ).matches;
+            if (prefersReducedMotion) return;
+
             const tl = gsap.timeline({
                 scrollTrigger: {
                     id: 'about-me-out',
@@ -52,39 +63,40 @@ const AboutMe = () => {
     );
 
     return (
-        <section className="pb-section" id="about-me">
+        <section className="pb-section" id="about-me" aria-labelledby="about-heading">
             <div className="container" ref={container}>
-                <h2 className="text-4xl md:text-6xl font-thin mb-20 slide-up-and-fade">
-                Great design starts with the user — every decision,
-                layout, and interaction should serve a real purpose, not just fill space.
-                Real impact comes from understanding the user. 
-                A feature that’s not useful is just visual noise.
+                <h2
+                    id="about-heading"
+                    className="text-4xl md:text-6xl font-thin mb-16 slide-up-and-fade max-w-[900px]"
+                >
+                    I understand problems, engineer solutions, integrate the
+                    right technologies, and deliver working software.
                 </h2>
 
                 <p className="pb-3 border-b text-muted-foreground slide-up-and-fade">
-                    This is me.
+                    About
                 </p>
 
-                <div className="grid md:grid-cols-12 mt-9">
+                <div className="grid md:grid-cols-12 mt-9 gap-10">
                     <div className="md:col-span-5">
-                        <p className="text-5xl slide-up-and-fade">
+                        <p className="text-5xl slide-up-and-fade font-anton leading-none">
                             Hi, I&apos;m Muzafar.
                         </p>
+                        <p className="mt-6 text-lg text-muted-foreground slide-up-and-fade max-w-[420px]">
+                            {ABOUT.intro}
+                        </p>
                     </div>
-                    <div className="md:col-span-7">
-                        <div className="text-lg text-muted-foreground max-w-[450px]">
-                            <p className="slide-up-and-fade">
-                                I&apos;m a frontend on a mission to turn clean ideas into powerful user experiences.
-                                I build interfaces that don’t just look good — they work fast, scale well, and feel right.
-                            </p>
-                            <p className="mt-3 slide-up-and-fade">
-                            With every project, I focus on performance, accessibility, and purpose.
-                            Whether it’s a single-page app or a product interface, 
-                            I design with intent — making sure every click counts.
-                            Whether it&apos;s solving for scale or crafting fluid user flows,
-                            I approach each problem with a builder&apos;s mindset and a user&apos;s perspective
-                            </p>
-                        </div>
+                    <div className="md:col-span-7 space-y-8">
+                        {ABOUT.areas.map((area) => (
+                            <div key={area.title} className="slide-up-and-fade">
+                                <h3 className="text-2xl font-anton mb-2">
+                                    {area.title}
+                                </h3>
+                                <p className="text-lg text-muted-foreground max-w-[520px]">
+                                    {area.description}
+                                </p>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </div>

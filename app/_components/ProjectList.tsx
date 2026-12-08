@@ -16,19 +16,17 @@ const ProjectList = () => {
     const projectListRef = useRef<HTMLDivElement>(null);
     const imageContainer = useRef<HTMLDivElement>(null);
     const imageRef = useRef<HTMLImageElement>(null);
-    const [selectedProject, setSelectedProject] = useState<string | null>(
-        PROJECTS[0].slug,
-    );
+    // Start null on server + client to avoid hydration mismatch; enable hover preview after mount on desktop
+    const [selectedProject, setSelectedProject] = useState<string | null>(null);
 
-    // update imageRef.current href based on the cursor hover position
-    // also update image position
     useGSAP(
         (context, contextSafe) => {
-            // show image on hover
             if (window.innerWidth < 768) {
                 setSelectedProject(null);
                 return;
             }
+
+            setSelectedProject(PROJECTS[0].slug);
 
             const handleMouseMove = contextSafe?.((e: MouseEvent) => {
                 if (!containerRef.current) return;
@@ -45,7 +43,6 @@ const ProjectList = () => {
                     imageContainer.current.getBoundingClientRect();
                 const offsetTop = e.clientY - containerRect.y;
 
-                // if cursor is outside the container, hide the image
                 if (
                     containerRect.y > e.clientY ||
                     containerRect.bottom < e.clientY ||
@@ -76,6 +73,11 @@ const ProjectList = () => {
 
     useGSAP(
         () => {
+            const prefersReducedMotion = window.matchMedia(
+                '(prefers-reduced-motion: reduce)',
+            ).matches;
+            if (prefersReducedMotion) return;
+
             const tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: containerRef.current,
@@ -104,9 +106,21 @@ const ProjectList = () => {
     };
 
     return (
-        <section className="pb-section" id="selected-projects">
+        <section
+            className="pb-section"
+            id="selected-projects"
+            aria-labelledby="projects-heading"
+        >
             <div className="container">
-                <SectionTitle title="SELECTED PROJECTS" />
+                <SectionTitle title="Selected Projects" />
+                <h2 id="projects-heading" className="sr-only">
+                    Selected projects
+                </h2>
+                <p className="-mt-4 mb-12 max-w-[560px] text-muted-foreground">
+                    Engineering case studies focused on architecture,
+                    implementation decisions, and product outcomes — not just
+                    screenshots.
+                </p>
 
                 <div className="group/projects relative" ref={containerRef}>
                     {selectedProject !== null && (
@@ -117,9 +131,9 @@ const ProjectList = () => {
                             {PROJECTS.map((project) => (
                                 <Image
                                     src={project.thumbnail}
-                                    alt="Project"
-                                    width="400"
-                                    height="500"
+                                    alt=""
+                                    width={400}
+                                    height={500}
                                     className={cn(
                                         'absolute inset-0 transition-all duration-500 w-full h-full object-cover',
                                         {
@@ -128,7 +142,9 @@ const ProjectList = () => {
                                                 selectedProject,
                                         },
                                     )}
-                                    ref={imageRef}
+                                    ref={
+                                        imageRef as React.RefObject<HTMLImageElement>
+                                    }
                                     key={project.slug}
                                 />
                             ))}

@@ -1,66 +1,69 @@
-import { GENERAL_INFO } from '@/lib/data';
-//import { GitFork, Star } from 'lucide-react';
+'use client';
 
-// interface RepoStats {
-//     stargazers_count: number;
-//     forks_count: number;
-// }
+import { GENERAL_INFO, SOCIAL_LINKS } from '@/lib/data';
+import Button from '@/components/Button';
 
-const Footer = async () => {
-    // const repoStats = await fetch(
-    //     'https://api.github.com/repos/tajmirul/portfolio-2.0',
-    //     {
-    //         next: {
-    //             revalidate: 60 * 60, // 1 hour
-    //         },
-    //     },
-    // );
-
-    // const { stargazers_count, forks_count } =
-    //     (await repoStats.json()) as RepoStats;
-
+const Footer = () => {
     return (
-        <footer className="text-center pb-5" id="contact">
-            <div className="container">
-                <p className="text-lg">Have a project in mind?</p>
+        <footer className="text-center pb-10 pt-8 border-t border-border/60" id="contact">
+            <div className="container max-w-[720px]">
+                <p className="text-sm uppercase tracking-[0.2em] text-muted-foreground mb-5">
+                    Contact
+                </p>
+                <h2 className="text-3xl sm:text-5xl font-anton leading-tight">
+                    Have a product or engineering challenge in mind? Let&apos;s
+                    talk.
+                </h2>
                 <a
-                    href={`mailto:${GENERAL_INFO.email}`}
-                    className="text-3xl sm:text-4xl font-anton inline-block mt-5 mb-10 hover:underline"
+                    href={`mailto:${GENERAL_INFO.email}?subject=${encodeURIComponent(GENERAL_INFO.emailSubject)}&body=${encodeURIComponent(GENERAL_INFO.emailBody)}`}
+                    className="text-xl sm:text-2xl font-anton inline-block mt-8 mb-8 hover:underline"
                 >
                     {GENERAL_INFO.email}
                 </a>
 
-                <div className="">
-                    <a
-                        href="https://github.com/Tajmirul/portfolio-2.0"
-                        target="_blank"
-                        className="leading-none text-muted-foreground hover:underline hover:text-white"
+                <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
+                    <Button
+                        as="link"
+                        href={`mailto:${GENERAL_INFO.email}`}
+                        variant="primary"
                     >
-                        {/* <div className="flex items-center justify-center gap-5 pt-1">
-                            <span className="flex items-center gap-2">
-                                <Star size={18} /> {stargazers_count}
-                            </span>
-                            <span className="flex items-center gap-2">
-                                <GitFork size={18} /> {forks_count}
-                            </span>
-                        </div> */}
-                    </a>
-
-                    {/* Note: If you are not Tajmirul, use this copyright message instead */}
-                    {/* <a href='https://www.me.toinfinite.dev/' className="leading-none text-muted-foreground hover:underline hover:text-white">
-                        Design & built by Tajmirul Islam <br />
-                        Revised by YOUR NAME
-
-                        <div className="flex items-center justify-center gap-5 pt-1">
-                            <span className='flex items-center gap-2'>
-                                <Star size={14} /> {stargazers_count}
-                            </span>
-                            <span className='flex items-center gap-2'>
-                                <GitFork size={14} /> {forks_count}
-                            </span>
-                        </div>
-                    </a> */}
+                        Email Me
+                    </Button>
+                    <Button
+                        as="link"
+                        href={GENERAL_INFO.resumeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        variant="secondary"
+                    >
+                        Download Resume
+                    </Button>
                 </div>
+
+                <ul className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
+                    {SOCIAL_LINKS.map((link) => (
+                        <li key={link.name}>
+                            <a
+                                href={link.url}
+                                target="_blank"
+                                rel="noreferrer noopener"
+                                className="hover:text-foreground hover:underline transition-colors"
+                            >
+                                {link.name}
+                            </a>
+                        </li>
+                    ))}
+                    <li>
+                        <a
+                            href={GENERAL_INFO.resumeUrl}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            className="hover:text-foreground hover:underline transition-colors"
+                        >
+                            Resume
+                        </a>
+                    </li>
+                </ul>
             </div>
         </footer>
     );

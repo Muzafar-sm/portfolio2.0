@@ -1,7 +1,7 @@
 'use client';
 import ArrowAnimation from '@/components/ArrowAnimation';
 import Button from '@/components/Button';
-import { GENERAL_INFO } from '@/lib/data';
+import { GENERAL_INFO, HERO } from '@/lib/data';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
@@ -12,9 +12,13 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const Banner = () => {
     const containerRef = React.useRef<HTMLDivElement>(null);
 
-    // move the content a little up on scroll
     useGSAP(
         () => {
+            const prefersReducedMotion = window.matchMedia(
+                '(prefers-reduced-motion: reduce)',
+            ).matches;
+            if (prefersReducedMotion) return;
+
             const tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: containerRef.current,
@@ -34,62 +38,62 @@ const Banner = () => {
     );
 
     return (
-        <section className="relative overflow-hidden" id="banner">
+        <section className="relative overflow-hidden" id="banner" aria-label="Introduction">
             <ArrowAnimation />
             <div
-                className="container h-[100svh] min-h-[530px] max-md:pb-10 flex justify-between items-center max-md:flex-col"
+                className="container h-[100svh] min-h-[560px] max-md:pb-10 flex justify-between items-center max-md:flex-col"
                 ref={containerRef}
             >
-                <div className="max-md:grow max-md:flex flex-col justify-center items-start max-w-[544px]">
-                    <h1 className="banner-title slide-up-and-fade leading-[.95] text-6xl sm:text-[80px] font-anton">
-                        <span className="text-primary">FULLSTACK & AI</span>
-                        <br /> <span className="ml-4">DEVELOPER</span>
-                    </h1>
-                    <p className="banner-description slide-up-and-fade mt-6 text-lg text-muted-foreground">
-                        Hi! I&apos;m{' '}
-                        <span className="font-medium text-foreground">
-                            Muzafar
-                        </span>
-                        . A creative Frontend Developer with 1+ years of
-                        experience in building high-performance, scalable, and
-                        responsive web solutions.Skilled in Full-Stack development and crafting intelligent 
-                        applications using modern AI tools and APIs.
-
+                <div className="max-md:grow max-md:flex flex-col justify-center items-start max-w-[640px]">
+                    <p className="slide-up-and-fade mb-4 text-sm uppercase tracking-[0.2em] text-muted-foreground">
+                        {GENERAL_INFO.title}
                     </p>
-                    <Button
-                        as="link"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        href={GENERAL_INFO.upworkProfile}
-                        variant="primary"
-                        className="mt-9 banner-button slide-up-and-fade"
-                    >
-                        Hire Me
-                    </Button>
-                </div>
+                    <h1 className="banner-title slide-up-and-fade leading-[.95] text-5xl sm:text-6xl md:text-[72px] font-anton">
+                        I build products,{' '}
+                        <span className="text-primary">not just interfaces.</span>
+                    </h1>
+                    <p className="banner-description slide-up-and-fade mt-6 text-lg text-muted-foreground max-w-[540px]">
+                        {HERO.description}
+                    </p>
 
-                <div className="md:absolute bottom-[10%] right-[4%] flex md:flex-col gap-4 md:gap-8 text-center md:text-right">
-                    <div className="slide-up-and-fade">
-                        <h5 className="text-3xl sm:text-4xl font-anton text-primary mb-1.5">
-                            1+
-                        </h5>
-                        <p className="text-muted-foreground">
-                            Years of Experience
-                        </p>
-                    </div>
-                    <div className="slide-up-and-fade">
-                        <h5 className="text-3xl sm:text-4xl font-anton text-primary mb-1.5">
-                            5+
-                        </h5>
-                        <p className="text-muted-foreground">
-                            Completed Projects
-                        </p>
-                    </div>
-                    <div className="slide-up-and-fade">
-                        <h5 className="text-3xl sm:text-4xl font-anton text-primary mb-1.5">
-                            10K+
-                        </h5>
-                        <p className="text-muted-foreground">Hours Worked</p>
+                    <ul className="slide-up-and-fade mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+                        {HERO.labels.map((label) => (
+                            <li
+                                key={label}
+                                className="border border-border px-3 py-1.5"
+                            >
+                                {label}
+                            </li>
+                        ))}
+                    </ul>
+
+                    <div className="mt-9 flex flex-wrap gap-3">
+                        <Button
+                            as="link"
+                            href="/#selected-projects"
+                            variant="primary"
+                            className="banner-button slide-up-and-fade"
+                        >
+                            View My Work
+                        </Button>
+                        <Button
+                            as="link"
+                            href="/#contact"
+                            variant="secondary"
+                            className="banner-button slide-up-and-fade"
+                        >
+                            Get In Touch
+                        </Button>
+                        <Button
+                            as="link"
+                            href={GENERAL_INFO.resumeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            variant="link"
+                            className="banner-button slide-up-and-fade !px-4"
+                        >
+                            Download Resume
+                        </Button>
                     </div>
                 </div>
             </div>

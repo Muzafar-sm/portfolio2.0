@@ -13,21 +13,6 @@ interface Props {
     onMouseEnter: (_slug: string) => void;
 }
 
-/*
-<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link">
-    <path id="arrow-line" d="M15 3h6v6"></path>
-    <path id="arrow-curb" d="M10 14 21 3"></path>
-    <path id="box" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-</svg>
-
-<svg width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M39.9996 6.18259H10.2846C5.70915 6.18259 2 9.89172 2 14.4672V60.0324C2 64.6079 5.70914 68.317 10.2846 68.317H55.8498C60.4253 68.317 64.1344 64.6079 64.1344 60.0324V24.9401" stroke="#DDDDDD" stroke-width="3.10672" stroke-linecap="round"/>
-<rect x="38.2451" y="30.0007" width="40.3874" height="3.10672" rx="1.55336" transform="rotate(-45 38.2451 30.0007)" fill="#DDDDDD"/>
-<path d="M58.5561 3.23069L67.9426 1.59357C68.1983 1.54899 68.4231 1.76656 68.387 2.02352L67.0827 11.2992" stroke="#DDDDDD" stroke-width="2.07115" stroke-linecap="round"/>
-</svg>
-
-*/
-
 gsap.registerPlugin(useGSAP);
 
 const Project = ({ index, project, selectedProject, onMouseEnter }: Props) => {
@@ -40,6 +25,11 @@ const Project = ({ index, project, selectedProject, onMouseEnter }: Props) => {
 
     const handleMouseEnter = contextSafe?.(() => {
         onMouseEnter(project.slug);
+
+        const prefersReducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)',
+        ).matches;
+        if (prefersReducedMotion) return;
 
         const arrowLine = externalLinkSVGRef.current?.querySelector(
             '#arrow-line',
@@ -107,8 +97,8 @@ const Project = ({ index, project, selectedProject, onMouseEnter }: Props) => {
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
         >
-            {selectedProject === null && (
-                project.video ? (
+            {selectedProject === null &&
+                (project.video ? (
                     <video
                         src={project.video}
                         controls
@@ -119,25 +109,29 @@ const Project = ({ index, project, selectedProject, onMouseEnter }: Props) => {
                         playsInline
                     />
                 ) : (
-                <Image
-                    src={project.thumbnail}
-                    alt="Project"
-                    width="300"
-                    height="200"
-                    className={cn(
-                        'w-full object-cover mb-6 aspect-[3/2] object-top',
-                    )}
-                    key={project.slug}
-                    loading="lazy"
-                />
-                )
-            )}
+                    <Image
+                        src={project.thumbnail}
+                        alt={`${project.title} preview`}
+                        width={300}
+                        height={200}
+                        className={cn(
+                            'w-full object-cover mb-6 aspect-[3/2] object-top',
+                        )}
+                        key={project.slug}
+                        loading="lazy"
+                    />
+                ))}
             <div className="flex gap-2 md:gap-5">
                 <div className="font-anton text-muted-foreground">
-                    _{(index + 1).toString().padStart(2, '0')}.
+                    _{String(index + 1).padStart(2, '0')}.
                 </div>
-                <div className="">
-                    <h4 className="text-4xl xs:text-6xl flex gap-4 font-anton transition-all duration-700 bg-gradient-to-r from-primary to-foreground from-[50%] to-[50%] bg-[length:200%] bg-right bg-clip-text text-transparent group-hover:bg-left">
+                <div>
+                    {project.category && (
+                        <p className="mb-2 text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                            {project.category}
+                        </p>
+                    )}
+                    <h3 className="text-4xl xs:text-6xl flex gap-4 font-anton transition-all duration-700 bg-gradient-to-r from-primary to-foreground from-[50%] to-[50%] bg-[length:200%] bg-right bg-clip-text text-transparent group-hover:bg-left">
                         {project.title}
                         <span className="text-foreground opacity-0 group-hover:opacity-100 transition-all">
                             <svg
@@ -151,6 +145,7 @@ const Project = ({ index, project, selectedProject, onMouseEnter }: Props) => {
                                 strokeLinecap="round"
                                 strokeLinejoin="round"
                                 ref={externalLinkSVGRef}
+                                aria-hidden
                             >
                                 <path
                                     id="box"
@@ -160,22 +155,29 @@ const Project = ({ index, project, selectedProject, onMouseEnter }: Props) => {
                                 <path id="arrow-curb" d="M15 3h6v6"></path>
                             </svg>
                         </span>
-                    </h4>
-                    <div className="mt-2 flex flex-wrap gap-3 text-muted-foreground text-xs">
+                    </h3>
+                    <div className="mt-3 flex flex-wrap gap-3 text-muted-foreground text-xs">
                         {project.techStack
-                            .slice(0, 3)
+                            .slice(0, 4)
                             .map((tech, idx, stackArr) => (
                                 <div
                                     className="gap-3 flex items-center"
                                     key={tech}
                                 >
-                                    <span className="">{tech}</span>
+                                    <span>{tech}</span>
                                     {idx !== stackArr.length - 1 && (
                                         <span className="inline-block size-2 rounded-full bg-background-light"></span>
                                     )}
                                 </div>
                             ))}
                     </div>
+                    {project.status && (
+                        <p className="mt-3 text-xs uppercase tracking-[0.14em] text-primary/90">
+                            {project.status === 'ongoing'
+                                ? 'Ongoing'
+                                : project.status}
+                        </p>
+                    )}
                 </div>
             </div>
         </TransitionLink>

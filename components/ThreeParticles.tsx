@@ -11,17 +11,36 @@ interface ParticlesProps {
   mouse: Vector3;
   scrollY: number;
   velocity: number;
+particleCount?: number;
+  particleSpread?: number;
+  speed?: number;
+  particleColors?: string[];
+  moveParticlesOnHover?: boolean;
+  particleHoverFactor?: number;
+  alphaParticles?: boolean;
+  particleBaseSize?: number;
+  sizeRandomness?: number;
+  cameraDistance?: number;
+  disableRotation?: boolean;
+  className?: string;
 }
-
 const Particles = ({ mouse, scrollY, velocity }: ParticlesProps) => {
   const particlesRef = useRef<any>();
-  const isMobile = window.innerWidth <= 768;
-  const count = isMobile ? 2000 : 5000;
+  const [isMobile, setIsMobile] = useState(false);
+  const [count, setCount] = useState(2000);
+
+  useEffect(() => {
+    const mobile = window.innerWidth <= 768;
+    setIsMobile(mobile);
+    setCount(mobile ? 2000 : 5000);
+  }, []);
 
   const positionsArray = useMemo(() => {
     const arr = new Float32Array(count * 3);
     for (let i = 0; i < count * 3; i++) {
-      arr[i] = (Math.random() - 0.5) * 2;
+      // Deterministic-ish fill to avoid SSR/client drift if this ever renders early
+      const n = Math.sin(i * 12.9898) * 43758.5453;
+      arr[i] = (n - Math.floor(n) - 0.5) * 2;
     }
     return arr;
   }, [count]);
@@ -183,7 +202,7 @@ const ShootingStars = () => {
     return Array(3).fill(0).map((_, i) => ({
       id: i,
       delay: i * 1000,
-      speed: 0.02 + Math.random() * 0.01
+      speed: 0.02 + i * 0.005
     }));
   }, []);
 
@@ -197,7 +216,8 @@ const ShootingStars = () => {
 };
 
 export default function ThreeParticles() {
-  const [mouse, setMouse] = useState<Vector3>(new THREE.Vector3());
+  const [mounted, setMounted] = useState(false);
+  const [mouse, setMouse] = useState<Vector3>(() => new THREE.Vector3());
   const [scrollY, setScrollY] = useState(0);
   const mouseVelocityRef = useRef(0);
   const prevMouseRef = useRef<Vector3>(new THREE.Vector3());
@@ -222,6 +242,7 @@ export default function ThreeParticles() {
   };
 
   useEffect(() => {
+    setMounted(true);
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('scroll', handleScroll);
     return () => {
@@ -230,23 +251,13 @@ export default function ThreeParticles() {
     };
   }, []);
 
+  if (!mounted) return null;
+
   return (
-    <div style={{
-      position: 'fixed',
-      top: 0,
-      left: 0,
-      width: '100vw',
-      height: '100vh',
-      zIndex: -1,
-      overflow: 'hidden',
-    }}>
+    <div className="pointer-events-none fixed inset-0 -z-10 h-screen w-screen overflow-hidden">
       <Canvas
         camera={{ position: [0, 0, 1] }}
         gl={{ antialias: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }}
-        onCreated={({ gl }) => {
-          gl.getContext().getExtension('WEBGL_debug_renderer_info');
-          console.log('WebGL Context:', gl.getContext());
-        }}
       >
         <Particles mouse={mouse} scrollY={scrollY} velocity={mouseVelocityRef.current} />
         <ShootingStars />

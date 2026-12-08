@@ -1,26 +1,20 @@
 import type { Metadata } from 'next';
 import { Anton, Roboto_Flex } from 'next/font/google';
-import { ReactLenis } from 'lenis/react';
+import { GoogleAnalytics } from '@next/third-parties/google';
+import Script from 'next/script';
 
 import 'lenis/dist/lenis.css';
 import './globals.css';
-import Footer from '@/components/Footer';
-import ScrollProgressIndicator from '@/components/ScrollProgressIndicator';
-import ThreeParticles from '@/components/ThreeParticles';
-import Navbar from '@/components/Navbar';
-import CustomCursor from '@/components/CustomCursor';
-import Preloader from '../components/Preloader';
-import StickyEmail from './_components/StickyEmail';
-import { GoogleAnalytics } from '@next/third-parties/google';
-import Script from 'next/script';
-import AudioPlayer from '@/components/AudioPlayer';
-
+import ClientProviders from '@/components/ClientProviders';
+import { GENERAL_INFO } from '@/lib/data';
 
 const antonFont = Anton({
     weight: '400',
     style: 'normal',
     subsets: ['latin'],
     variable: '--font-anton',
+    display: 'swap',
+    fallback: ['Arial Black', 'Arial', 'sans-serif'],
 });
 
 const robotoFlex = Roboto_Flex({
@@ -28,11 +22,51 @@ const robotoFlex = Roboto_Flex({
     style: 'normal',
     subsets: ['latin'],
     variable: '--font-roboto-flex',
+    display: 'swap',
+    fallback: ['Segoe UI', 'Helvetica', 'Arial', 'sans-serif'],
+    adjustFontFallback: false,
 });
 
+const siteUrl = 'https://portfolio2-0-two-psi.vercel.app';
+
 export const metadata: Metadata = {
-    title: 'Portfolio - Mohammad Muzafar',
-    description: 'Personal portfolio of Mohammad Muzafar',
+    metadataBase: new URL(siteUrl),
+    title: {
+        default: `${GENERAL_INFO.name} — Full-Stack & AI Product Engineer`,
+        template: `%s | ${GENERAL_INFO.name}`,
+    },
+    description:
+        'Portfolio of Mohammad Muzafar — Full-Stack & AI Product Engineer and Tech Lead building products across frontend, backend, and AI integrations.',
+    keywords: [
+        'Full-Stack Engineer',
+        'AI Product Engineer',
+        'Tech Lead',
+        'React',
+        'FastAPI',
+        'Next.js',
+        'Mohammad Muzafar',
+    ],
+    authors: [{ name: GENERAL_INFO.name }],
+    creator: GENERAL_INFO.name,
+    openGraph: {
+        type: 'website',
+        locale: 'en_US',
+        url: siteUrl,
+        siteName: `${GENERAL_INFO.name} Portfolio`,
+        title: `${GENERAL_INFO.name} — Full-Stack & AI Product Engineer`,
+        description:
+            'Full-Stack & AI Product Engineer and Tech Lead. Building products across frontend, backend, and AI integrations.',
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: `${GENERAL_INFO.name} — Full-Stack & AI Product Engineer`,
+        description:
+            'Full-Stack & AI Product Engineer and Tech Lead. Building products across frontend, backend, and AI integrations.',
+    },
+    robots: {
+        index: true,
+        follow: true,
+    },
 };
 
 export default function RootLayout({
@@ -41,10 +75,14 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en">
-            <GoogleAnalytics gaId="G-MHLY1LNGY5" />
-            <Script id="hotjar" strategy="afterInteractive">
-                {`(function(h,o,t,j,a,r){
+        <html lang="en" suppressHydrationWarning>
+            <body
+                className={`${antonFont.variable} ${robotoFlex.variable} antialiased`}
+                suppressHydrationWarning
+            >
+                <GoogleAnalytics gaId="G-MHLY1LNGY5" />
+                <Script id="hotjar" strategy="afterInteractive">
+                    {`(function(h,o,t,j,a,r){
                 h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
                 h._hjSettings={hjid:6380611,hjsv:6};
                 a=o.getElementsByTagName('head')[0];
@@ -52,37 +90,8 @@ export default function RootLayout({
                 r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
                 a.appendChild(r);
             })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');`}
-            </Script>
-            <body
-                className={`${antonFont.variable} ${robotoFlex.variable} antialiased`}
-            >
-                <ReactLenis
-                    root
-                    options={{
-                        lerp: 0.1,
-                        duration: 1.4,
-                    }}
-                >
-                    {/* <a
-                        href="https://forms.gle/t73XYJgWD5cJNr6e8"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-4 block bg-black text-center z-[1] text-sm py-2 hover:text-primary transition-all"
-                    >
-                        Frontend dev? I&apos;ll help you polish your resume —
-                        completely free.
-                    </a> */}
-                    <Navbar />
-                    <main>{children}</main>
-                    <Footer />
-                    <AudioPlayer />
-                    
-                    <CustomCursor />
-                    <Preloader />
-                    <ScrollProgressIndicator />
-                    <ThreeParticles />
-                    <StickyEmail />
-                </ReactLenis>
+                </Script>
+                <ClientProviders>{children}</ClientProviders>
             </body>
         </html>
     );
