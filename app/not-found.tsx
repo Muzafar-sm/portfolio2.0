@@ -6,7 +6,7 @@ export default function NotFound() {
             <p className="text-sm uppercase tracking-[0.2em] text-muted-foreground mb-4">
                 404
             </p>
-            <h1 className="text-5xl md:text-7xl font-anton mb-6">
+            <h1 className="text-5xl md:text-7xl font-serif font-light mb-6">
                 Page not found
             </h1>
             <p className="text-muted-foreground max-w-md mb-10">
@@ -14,7 +14,7 @@ export default function NotFound() {
             </p>
             <Link
                 href="/"
-                className="h-12 px-8 inline-flex items-center bg-primary text-primary-foreground font-anton uppercase tracking-widest hover:opacity-90 transition-opacity"
+                className="h-[26px] px-3 inline-flex items-center rounded bg-pill text-xs hover:bg-pill-h transition-colors"
             >
                 Back home
             </Link>

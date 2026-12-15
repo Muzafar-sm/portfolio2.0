@@ -1,30 +1,25 @@
-import type { Metadata } from 'next';
-import { Anton, Roboto_Flex } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Geist, Newsreader } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import Script from 'next/script';
 
-import 'lenis/dist/lenis.css';
 import './globals.css';
-import ClientProviders from '@/components/ClientProviders';
+import Dock from '@/components/Dock';
 import { GENERAL_INFO } from '@/lib/data';
 
-const antonFont = Anton({
-    weight: '400',
-    style: 'normal',
+const geist = Geist({
+    weight: 'variable',
     subsets: ['latin'],
-    variable: '--font-anton',
+    variable: '--font-geist',
     display: 'swap',
-    fallback: ['Arial Black', 'Arial', 'sans-serif'],
 });
 
-const robotoFlex = Roboto_Flex({
-    weight: ['100', '400', '500', '600', '700', '800'],
-    style: 'normal',
+const newsreader = Newsreader({
+    weight: ['300', '400', '500'],
+    style: ['normal', 'italic'],
     subsets: ['latin'],
-    variable: '--font-roboto-flex',
+    variable: '--font-newsreader',
     display: 'swap',
-    fallback: ['Segoe UI', 'Helvetica', 'Arial', 'sans-serif'],
-    adjustFontFallback: false,
 });
 
 const siteUrl = 'https://portfolio2-0-two-psi.vercel.app';
@@ -69,15 +64,31 @@ export const metadata: Metadata = {
     },
 };
 
+export const viewport: Viewport = {
+    width: 'device-width',
+    initialScale: 1,
+    viewportFit: 'cover',
+};
+
+// Runs before paint: WebGL views only mount when a context can be created; otherwise the semantic HTML copy shows.
+const webglProbe = `try{var c=document.createElement('canvas');if(c.getContext('webgl2')||c.getContext('webgl'))document.documentElement.classList.add('webgl')}catch(e){}`;
+
 export default function RootLayout({
     children,
 }: Readonly<{
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html
+            lang="en"
+            className={`${geist.variable} ${newsreader.variable}`}
+            suppressHydrationWarning
+        >
+            <head>
+                <script dangerouslySetInnerHTML={{ __html: webglProbe }} />
+            </head>
             <body
-                className={`${antonFont.variable} ${robotoFlex.variable} antialiased`}
+                className="antialiased"
                 suppressHydrationWarning
             >
                 <GoogleAnalytics gaId="G-MHLY1LNGY5" />
@@ -91,7 +102,8 @@ export default function RootLayout({
                 a.appendChild(r);
             })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');`}
                 </Script>
-                <ClientProviders>{children}</ClientProviders>
+                <main>{children}</main>
+                <Dock />
             </body>
         </html>
     );
