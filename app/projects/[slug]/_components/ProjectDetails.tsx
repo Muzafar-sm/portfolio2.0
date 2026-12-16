@@ -32,7 +32,7 @@ const BulletList = ({ items }: { items: string[] }) => (
         {items.map((item) => (
             <li key={item} className="flex gap-3">
                 <span
-                    className="mt-2.5 size-1 shrink-0 rounded-full bg-foreground/40"
+                    className="mt-2.5 size-1 shrink-0 rounded-full bg-accent"
                     aria-hidden
                 />
                 <span>{item}</span>
@@ -115,7 +115,7 @@ const ProjectDetails = ({ project }: Props) => {
                                         href={project.sourceCode}
                                         target="_blank"
                                         rel="noreferrer noopener"
-                                        className="hover:opacity-50 transition-opacity"
+                                        className="hover:text-accent transition-colors"
                                         aria-label="GitHub repository"
                                     >
                                         <Github size={30} />
@@ -126,7 +126,7 @@ const ProjectDetails = ({ project }: Props) => {
                                         href={project.liveUrl}
                                         target="_blank"
                                         rel="noreferrer noopener"
-                                        className="hover:opacity-50 transition-opacity"
+                                        className="hover:text-accent transition-colors"
                                         aria-label="Live demo"
                                     >
                                         <ExternalLink size={30} />
@@ -138,7 +138,7 @@ const ProjectDetails = ({ project }: Props) => {
                         {(statusLabel || project.statusNote) && (
                             <div className="fade-in-later max-w-[720px] mx-auto mb-10">
                                 {statusLabel && (
-                                    <span className="tag uppercase tracking-wide">
+                                    <span className="tag uppercase tracking-wide text-accent">
                                         Status: {statusLabel}
                                     </span>
                                 )}
@@ -252,7 +252,7 @@ const ProjectDetails = ({ project }: Props) => {
                                                 href={project.liveUrl}
                                                 target="_blank"
                                                 rel="noreferrer noopener"
-                                                className="inline-flex items-center gap-2 hover:opacity-50 transition-opacity"
+                                                className="inline-flex items-center gap-2 hover:text-accent transition-colors"
                                             >
                                                 Live demo
                                                 <ExternalLink size={16} />
@@ -263,7 +263,7 @@ const ProjectDetails = ({ project }: Props) => {
                                                 href={project.sourceCode}
                                                 target="_blank"
                                                 rel="noreferrer noopener"
-                                                className="inline-flex items-center gap-2 hover:opacity-50 transition-opacity"
+                                                className="inline-flex items-center gap-2 hover:text-accent transition-colors"
                                             >
                                                 GitHub repository
                                                 <Github size={16} />

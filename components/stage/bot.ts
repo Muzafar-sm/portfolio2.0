@@ -81,15 +81,15 @@ ${noiseGLSL}`,
     float d = (front - yl) / uBand;
     if (d < 1.0) {
         float k = 1.0 - d;
-        vec3 liquid = gl_FragColor.rgb * 1.35 + vec3(0.561, 0.627, 1.0) * 0.35;
+        vec3 liquid = gl_FragColor.rgb * 1.35 + vec3(0.27, 1.0, 0.42) * 0.35;
         gl_FragColor.rgb = mix(gl_FragColor.rgb, liquid, k);
         float shimmer = 0.75 + 0.25 * sin(uTime * 6.0 + xz.x * 9.0);
         float men = pow(k, 3.0) * 1.4 * shimmer;
-        gl_FragColor.rgb += vec3(0.086, 0.129, 1.0) * men;
+        gl_FragColor.rgb += vec3(0.0, 0.869, 0.080) * men; // accent #00F050 (linear)
     }
     float dist = length(vBotWorld - uHit) / uScale;
     float g = pow(1.0 - smoothstep(0.0, 1.09 + 0.262, dist), 3.0) * 0.4 * uHover;
-    gl_FragColor.rgb += vec3(0.086, 0.129, 1.0) * g;
+    gl_FragColor.rgb += vec3(0.0, 0.869, 0.080) * g;
 }`,
             );
     };

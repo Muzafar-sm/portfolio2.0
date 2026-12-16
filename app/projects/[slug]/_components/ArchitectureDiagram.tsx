@@ -1,42 +1,31 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import { animateArchitecture } from '@/components/architecture';
+import { ARCHITECTURE_TITLE } from '@/lib/site-copy';
+
 interface Props {
     steps: string[];
     title?: string;
 }
 
-const ArchitectureDiagram = ({
-    steps,
-    title = 'Technical architecture',
-}: Props) => {
+const ArchitectureDiagram = ({ steps, title = ARCHITECTURE_TITLE }: Props) => {
+    const flowRef = useRef<HTMLDivElement>(null);
+    useEffect(() => (flowRef.current ? animateArchitecture(flowRef.current) : undefined), []);
+
     if (!steps.length) return null;
 
     return (
         <div>
-            <p className="text-xs font-medium text-muted-foreground mb-4">{title}</p>
-            <div
-                className="flex flex-col md:flex-row md:flex-wrap md:items-center gap-3"
-                role="img"
-                aria-label={steps.join(' to ')}
-            >
+            <p className="arch-title">{title}</p>
+            <div className="arch" ref={flowRef} role="img" aria-label={steps.join(' to ')}>
                 {steps.map((step, index) => (
-                    <div key={step} className="flex items-center gap-3">
-                        <div className="rounded bg-pill px-4 py-3 text-sm min-w-[140px]">
-                            {step}
-                        </div>
+                    <div key={step} className="contents">
+                        <div className="arch-box">{step}</div>
                         {index < steps.length - 1 && (
-                            <span
-                                className="text-muted-foreground md:inline hidden"
-                                aria-hidden
-                            >
-                                →
-                            </span>
-                        )}
-                        {index < steps.length - 1 && (
-                            <span
-                                className="text-muted-foreground md:hidden"
-                                aria-hidden
-                            >
-                                ↓
-                            </span>
+                            <div className="arch-link" aria-hidden>
+                                <span className="arch-dot" />
+                            </div>
                         )}
                     </div>
                 ))}

@@ -3,7 +3,8 @@
 import gsap from 'gsap';
 import * as THREE from 'three';
 import { GENERAL_INFO, PROJECTS } from '@/lib/data';
-import { PROJECTS_COPY, statusLabel } from '@/lib/site-copy';
+import { ARCHITECTURE_TITLE, PROJECTS_COPY, statusLabel } from '@/lib/site-copy';
+import { animateArchitecture, buildArchitecture } from '@/components/architecture';
 import { VIEW_HREF } from './routes';
 import { caseStudyHref, categoryYear, optimised } from '@/lib/view-content';
 import type { IProject } from '@/types';
@@ -324,7 +325,7 @@ export function create(wrapEl: HTMLElement, root: HTMLElement, ctx: ViewCtx): St
             const lines = [
                 { text: project.title, font: sans(500, 12), color: '#ededeb', y: 12 },
                 { text: categoryYear(project), font: serif(400, 13), color: '#8a8a88', y: 12 + 6 + 15 },
-                ...(st ? [{ text: st.toUpperCase(), font: sans(400, 11), color: '#8a8a88', y: 12 + 6 + 15 + 6 + 13, spacing: 11 * 0.14 }] : []),
+                ...(st ? [{ text: st.toUpperCase(), font: sans(400, 11), color: '#00f050', y: 12 + 6 + 15 + 6 + 13, spacing: 11 * 0.14 }] : []),
             ];
             const lp = textPlane(lines, tw, labelH);
             place(lp.mesh, x, y + th + 12, tw, labelH);
@@ -479,6 +480,7 @@ export function create(wrapEl: HTMLElement, root: HTMLElement, ctx: ViewCtx): St
 
     // ---------- Lightbox ----------
     let lightboxOpen = false;
+    let stopArch = () => {};
     let lastFocus: HTMLElement | null = null;
     const backdrop = el('div', {
         style: 'position:fixed;inset:0;z-index:60;background:rgba(8,8,9,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;align-items:center;padding:24px 16px 90px;opacity:0;visibility:hidden;overflow:auto',
@@ -492,7 +494,8 @@ export function create(wrapEl: HTMLElement, root: HTMLElement, ctx: ViewCtx): St
         const p = t.project;
         lastFocus = document.activeElement as HTMLElement;
         backdrop.setAttribute('aria-label', p.title);
-        const mediaStyle = 'max-width:min(1100px,100%);max-height:min(70vh,calc(100vh - 360px));min-height:160px;width:auto;height:auto;object-fit:contain;border-radius:6px;display:block';
+        const mediaStyle = 'max-width:min(1100px,100%);max-height:min(70vh,calc(100vh - 460px));min-height:160px;width:auto;height:auto;object-fit:contain;border-radius:6px;display:block';
+        const arch = p.architecture?.length ? buildArchitecture(p.architecture, ARCHITECTURE_TITLE) : null;
         const media: HTMLElement = p.video
             ? Object.assign(makeVideo(p.video, 'auto'), { style: mediaStyle, autoplay: true, poster: optimised(p.thumbnail, 1200) })
             : el('img', { src: optimised(p.thumbnail, 1200), alt: `${p.title} preview`, style: mediaStyle });
@@ -511,16 +514,18 @@ export function create(wrapEl: HTMLElement, root: HTMLElement, ctx: ViewCtx): St
             ...(st || p.statusNote
                 ? [
                       el('p', { style: 'font-size:12px;color:var(--mute)' }, [
-                          ...(st ? [el('span', { className: 'tag', textContent: `Status: ${st}`, style: 'margin-right:8px' })] : []),
+                          ...(st ? [el('span', { className: 'tag', textContent: `Status: ${st}`, style: 'margin-right:8px;color:var(--accent)' })] : []),
                           ...(p.statusNote ? [p.statusNote] : []),
                       ]),
                   ]
                 : []),
             el('div', { style: 'display:flex;flex-wrap:wrap;gap:6px' }, p.techStack.map((s) => el('span', { className: 'tag', textContent: s }))),
+            ...(arch ? [el('div', { style: 'margin-top:8px' }, [arch])] : []),
             ...(links.length ? [el('div', { style: 'display:flex;gap:16px;font-family:var(--font-serif);font-size:15px' }, links)] : []),
         ]);
         const fig = el('div', { style: 'display:flex;justify-content:center;width:100%;margin-top:auto' }, [media]);
         backdrop.replaceChildren(fig, info);
+        stopArch = arch ? animateArchitecture(arch) : () => {};
         lightboxOpen = true;
         showBubble(false);
         gsap.to(backdrop, { autoAlpha: 1, duration: 0.45 });
@@ -530,6 +535,7 @@ export function create(wrapEl: HTMLElement, root: HTMLElement, ctx: ViewCtx): St
     const closeLightbox = () => {
         if (!lightboxOpen) return;
         lightboxOpen = false;
+        stopArch();
         gsap.to(backdrop, {
             autoAlpha: 0,
             duration: 0.35,

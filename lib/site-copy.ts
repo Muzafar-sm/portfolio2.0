@@ -72,3 +72,6 @@ export const statusLabel = (status?: string) =>
           : null;
 
 export const indexLabel = (i: number) => `_${String(i + 1).padStart(2, '0')}`;
+
+// Default heading from the old ArchitectureDiagram.tsx.
+export const ARCHITECTURE_TITLE = 'Technical architecture';

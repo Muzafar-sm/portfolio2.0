@@ -145,7 +145,7 @@ export default function SiteContent() {
                                 </p>
                                 <h3 className="text-sm font-medium mt-1 group-hover:opacity-60 transition-opacity">{p.title}</h3>
                                 <p className="mt-1 text-xs text-muted-foreground">{p.techStack.slice(0, 4).join(' · ')}</p>
-                                {p.status && <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">{statusLabel(p.status)}</p>}
+                                {p.status && <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-accent">{statusLabel(p.status)}</p>}
                             </a>
                         </li>
                     ))}

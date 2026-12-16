@@ -14,6 +14,7 @@ export default {
                 muted: { foreground: 'var(--mute)' },
                 pill: { DEFAULT: 'var(--pill)', h: 'var(--pill-h)' },
                 border: 'var(--line)',
+                accent: 'var(--accent)',
             },
             fontFamily: {
                 sans: ['var(--font-sans)'],

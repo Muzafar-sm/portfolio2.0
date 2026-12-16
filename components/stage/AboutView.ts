@@ -11,6 +11,8 @@ const DEG = Math.PI / 180;
 const TEXT_Z = -8;
 const BOT_Z = -1;
 const CAM_Z = 13;
+const ACCENT = { r: 0, g: 0.941, b: 0.314 }; // #00F050, multiplies the ink text
+const WHITE = { r: 1, g: 1, b: 1 };
 const ease = (f: number, dt: number) => 1 - Math.pow(1 - f, 60 * dt);
 
 const discFrag = /* glsl */ `
@@ -36,12 +38,12 @@ void main() {
         acc += c * w; ws += w;
     }
     vec3 col = acc / ws;
-    vec3 blue = vec3(0.0185, 0.0242, 0.386);
+    vec3 ringCol = vec3(0.0, 0.351, 0.042); // deep accent #00A03A (linear)
     float k = 11.0 / 17.0;
     vec3 light = vec3(1.0) * exp(-nd * nd / (2.0 * pow(4.0 * 11.0 * 0.003, 2.0))) * 0.285 * k * 1.15;
-    light += blue * (ring(nd, 0.49, 0.08) + 0.25 * ring(nd, 0.49, 0.3)) * 0.9 * k * 1.8;
+    light += ringCol * (ring(nd, 0.49, 0.08) + 0.25 * ring(nd, 0.49, 0.3)) * 0.9 * k * 1.8;
     light += vec3(1.0) * ring(nd, 0.483, 0.006) * 0.5;
-    light += blue * ring(nd, 0.478, 0.06) * 1.053;
+    light += ringCol * ring(nd, 0.478, 0.06) * 1.053;
     col += light * (1.0 - 0.6 * uDis);
     float a = (1.0 - smoothstep(0.8, 1.0, uDis)) * smoothstep(1.0, 0.97, nd);
     gl_FragColor = linearToOutputTexel(vec4(col, a));
@@ -534,7 +536,7 @@ export function create(wrapEl: HTMLElement, root: HTMLElement, ctx: ViewCtx): St
                     const on = lo === hoverLink;
                     if (on !== lo.hovered && lo.line.link) {
                         lo.hovered = on;
-                        gsap.to(lo.mesh.material, { opacity: on ? 0.5 : 1, duration: 0.55, ease: 'expo.out' });
+                        gsap.to(lo.mesh.material.color, { ...(on ? ACCENT : WHITE), duration: 0.55, ease: 'expo.out' });
                     }
                 }
             canvasEl.style.cursor = hoverLink || (h && u.uReveal.value >= 0.8) ? 'pointer' : 'default';
